@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>annotations</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <AnalysisLevel>latest</AnalysisLevel>
+
+    <PackageId>ScraperCheck.AspNet</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>JDODER260</Authors>
+    <Description>An "Are you human?" page for the visitors of your classic ASP.NET site (MVC 5, Web Forms, Web API) who look like scrapers and AI crawlers, and only for them.</Description>
+    <PackageTags>aspnet;mvc5;webforms;scraper;bot;bot-detection;ai-crawler;gptbot;turnstile;hcaptcha;recaptcha;captcha;httpmodule</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/JDODER260/aspnet-scraper-check</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/JDODER260/aspnet-scraper-check</RepositoryUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageReleaseNotes>https://github.com/JDODER260/aspnet-scraper-check/blob/main/CHANGELOG.md</PackageReleaseNotes>
+    <Copyright>Copyright (c) 2026 JDODER260</Copyright>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <DebugType>embedded</DebugType>
+    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+    <!-- The rules, from the folder beside this one if it is there, so both can be changed at once. -->
+    <Core>$(MSBuildThisFileDirectory)../../../scraper-check-dotnet/src/ScraperCheck/ScraperCheck.csproj</Core>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.Web;System.Configuration" />
+    <ProjectReference Include="$(Core)" Condition="Exists('$(Core)')" />
+    <PackageReference Include="ScraperCheck" Version="0.1.0" Condition="!Exists('$(Core)')" />
+    <None Include="../../README.md;../../DISCLAIMER.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>
